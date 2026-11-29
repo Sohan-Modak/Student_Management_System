@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include<string.h>
 
 struct Student
 {
@@ -35,19 +36,30 @@ int main()
         switch (choice)
         {
         case 1:
+        if(student_count>=100)
+        {
+            printf("database is full!\n");
+            break;
+        }
             printf("\nAdd Student Selected!\n\n");
 
             printf("Add roll: ");
+            
+            fflush(stdin);
             scanf("%d", &Students[student_count].roll);
 
             printf("Add name: ");
-            scanf("%s", Students[student_count].name);
+            fflush(stdin);
+            scanf("%49[^\n]", Students[student_count].name);
 
             printf("Add age: ");
+            fflush(stdin);
             scanf("%d", &Students[student_count].age);
 
             printf("Add department: ");
-            scanf("%s", Students[student_count].department);
+            
+            fflush(stdin);
+            scanf("%19[^\n]", Students[student_count].department);
 
             printf("Add physics marks: ");
             scanf("%d", &Students[student_count].physics_marks);
@@ -94,15 +106,17 @@ int main()
             if (student_exists == 1)
             {
                 int search_roll;
+                char dept[20];
 
-                printf("Enter the roll number to search: ");
-                scanf("%d", &search_roll);
+                printf("Enter the department and roll number to search: ");
+                scanf(" %s %d",dept, &search_roll);
+
 
                 for (int i = 0; i < student_count; i++)
                 {
-                    if (search_roll == Students[i].roll)
+                    if ((strcmp(dept,Students[i].department)==0) && (search_roll== Students[i].roll))
                     {
-                        printf("\nStudent Found!\n");
+                        printf("\nStudent Found!\n\n");
                         printf("Roll: %d\n", Students[i].roll);
                         printf("Name: %s\n", Students[i].name);
                         printf("Age: %d\n", Students[i].age);
@@ -136,13 +150,13 @@ int main()
                     if (update_roll == Students[i].roll)
                     {
                         printf("Enter new name: ");
-                        scanf("%s", Students[i].name);
+                        scanf("%49[^\n]", Students[i].name);
 
                         printf("Enter new age: ");
                         scanf("%d", &Students[i].age);
 
                         printf("Enter new department: ");
-                        scanf("%s", Students[i].department);
+                        scanf("%19[^\n]", Students[i].department);
 
                         printf("Enter new physics marks: ");
                         scanf("%d", &Students[i].physics_marks);
